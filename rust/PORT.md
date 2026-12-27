@@ -47,7 +47,7 @@ One crate, `rust/src/lib.rs`, compiled once for each image with the `--cfg` name
 - **pi32v2 LLVM `23.1.7-2`** (`TOOLCHAIN=`). 2.4 was built with 23.1.5-5, 3.0 and 3.1 with 23.1.6-2. 3.1's
   images come out the same, byte for byte, with both.
 - **The pi32v2 Rust compiler `1.100.0-1`** (`PI32V2_RUST=`), a release of
-  [pi32v2-rust](https://github.com/jvitkauskas/pi32v2-rust) built on LLVM 23.1.6-2.
+  [pi32v2-rust](https://github.com/tidelands/pi32v2-rust) built on LLVM 23.1.6-2.
 - **cargo**, to build `core` from the compiler's sources once (`rust/sysroot`), and any recent rustc for the tests.
 
 ```sh
