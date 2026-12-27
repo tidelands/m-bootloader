@@ -2,7 +2,7 @@
 
 An open-source (MIT) bootloader for the M-VAVE **FM-1** and **SMK-37 Pro /
 Elite** synthesizers (JieLi AC791N), plus the small flash loader that
-[M-Flasher](https://github.com/jvitkauskas/m-flasher) runs on the chip to read
+[M-Flasher](https://github.com/tidelands/m-flasher) runs on the chip to read
 and write its flash.
 
 It replaces the bootloader M-VAVE ships, adding a way back into USB download
@@ -49,7 +49,7 @@ Baud Girl run with it.
   firmware's own reset, or restore a backup.
 - **SD card.** With a card mod and a FAT32 card fitted, the menu gets an
   **SD card** item at the top. On the FM-1, that's an
-  [m-card](https://github.com/jvitkauskas/m-card) board. On the SMK-37, it's
+  [m-card](https://github.com/tidelands/m-card) board. On the SMK-37, it's
   wired by hand. It loads and runs `/MBOOT/MENU.BIN` from the card, which can
   be any program built for it ([docs/SPEC.md](docs/SPEC.md) §11.5 has that and
   the pins). The card is only touched
@@ -127,7 +127,7 @@ which may lose pairings. Calibration stays. Back up before installing it.
 
 Back up your unit with M-Flasher first. Then install the build for your
 board, `smk37-uboot.boot` or `fm1-uboot.boot` from the
-[releases](https://github.com/jvitkauskas/m-bootloader/releases):
+[releases](https://github.com/tidelands/m-bootloader/releases):
 
 ```sh
 m-flasher bootloader --file smk37-uboot.boot
@@ -145,7 +145,7 @@ SysEx `F0 22 24 35 7D F7` on its first MIDI port
 Linux, find the port with `amidi -l`, then
 `amidi -p hw:N,0,0 -S 'F0 22 24 35 7D F7'`. M-Flasher sends it with its
 **DOWNLOAD MODE** button, from
-[0.5.0](https://github.com/jvitkauskas/m-flasher/releases/tag/v0.5.0).
+[0.5.0](https://github.com/tidelands/m-flasher/releases/tag/v0.5.0).
 
 ### With M-VAVE's updater
 
@@ -169,15 +169,15 @@ skips the model and version checks.
 ## Build
 
 You need Python 3, GNU Make, Rust with cargo for the tests and tools (and the C compiler that Rust links with), the
-[pi32v2 LLVM toolchain](https://github.com/jvitkauskas/pi32v2-llvm) release `pi32v2-23.1.7-2`, and the
-[pi32v2 Rust compiler](https://github.com/jvitkauskas/pi32v2-rust) release `pi32v2-1.100.0-1`, which is built on
+[pi32v2 LLVM toolchain](https://github.com/tidelands/pi32v2-llvm) release `pi32v2-23.1.7-2`, and the
+[pi32v2 Rust compiler](https://github.com/tidelands/pi32v2-rust) release `pi32v2-1.100.0-1`, which is built on
 that toolchain's LLVM (release `pi32v2-23.1.6-2`). Nothing from JieLi is needed. On Linux x86-64:
 
 ```sh
-curl -fLo toolchain.tar.xz https://github.com/jvitkauskas/pi32v2-llvm/releases/download/pi32v2-23.1.7-2/pi32v2-llvm-23.1.7-2-linux-x64.tar.xz
+curl -fLo toolchain.tar.xz https://github.com/tidelands/pi32v2-llvm/releases/download/pi32v2-23.1.7-2/pi32v2-llvm-23.1.7-2-linux-x64.tar.xz
 echo 'cf889baf870ab959609343ba42bb5141dca731ed4fde96a24d8e8a97258a4257  toolchain.tar.xz' | sha256sum -c
 mkdir toolchain && tar -xJf toolchain.tar.xz -C toolchain --strip-components=1
-curl -fLo pi32v2-rust.tar.xz https://github.com/jvitkauskas/pi32v2-rust/releases/download/pi32v2-1.100.0-1/pi32v2-rust-1.100.0-1-linux-x64.tar.xz
+curl -fLo pi32v2-rust.tar.xz https://github.com/tidelands/pi32v2-rust/releases/download/pi32v2-1.100.0-1/pi32v2-rust-1.100.0-1-linux-x64.tar.xz
 echo 'efc89e3cd13b38a22d6698b3d965c0a754bda31c0299afc9b4d73f0a73595690  pi32v2-rust.tar.xz' | sha256sum -c
 mkdir pi32v2-rust && tar -xJf pi32v2-rust.tar.xz -C pi32v2-rust --strip-components=1
 cargo install --locked --git https://github.com/exoticorn/upkr --rev a9e56d9d50d1f64cab7590f2c584a12b173e7715 upkr

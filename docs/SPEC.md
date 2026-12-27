@@ -917,7 +917,7 @@ For compatibility with M-Flasher's layout, the progress indicator occupies the b
 
 ### 11.1 Independent build products
 
-Use the pi32v2 LLVM toolchain (github.com/jvitkauskas/pi32v2-llvm) with target `pi32v2`, CPU `r3`: clang with its integrated assembler, `ld.lld` and `llvm-objcopy`. Release `pi32v2-23.1.5-2` is known to work. JieLi's clang 4.0.1 fork (release 20250324.1) was used before it and also works, with its own linker and objcopy. Size optimization (with LTO for the bootloader, without LTO for the flash loader) has been used; such optimization/linker choices are **not** binary compatibility requirements. Build freestanding: do not link a C library or the toolchain's runtime library; provide the few helpers needed (memory copy/fill/compare, and any compiler helper the code generator calls).
+Use the pi32v2 LLVM toolchain (github.com/tidelands/pi32v2-llvm) with target `pi32v2`, CPU `r3`: clang with its integrated assembler, `ld.lld` and `llvm-objcopy`. Release `pi32v2-23.1.5-2` is known to work. JieLi's clang 4.0.1 fork (release 20250324.1) was used before it and also works, with its own linker and objcopy. Size optimization (with LTO for the bootloader, without LTO for the flash loader) has been used; such optimization/linker choices are **not** binary compatibility requirements. Build freestanding: do not link a C library or the toolchain's runtime library; provide the few helpers needed (memory copy/fill/compare, and any compiler helper the code generator calls).
 
 Required bootloader artifacts per board are an ELF/map useful for inspection and a plain single-bank `.boot` container. Link loadable code, initialized data and constants at `0x01C02000`, ensure the first payload byte is the true entry, and ensure all initialized state is included in the payload. Uninitialized RAM, stacks and staging buffers need not be stored in flash but MUST be allocated by the link map below `0x01C0A800`. Startup must initialize them explicitly. Keep identity at +40 hex. Container including header MUST be ≤16,128 (`0x3F00`) bytes; payload ≤16,112 (`0x3EF0`). At flash placement A0, it ends no later than `0x3FA0`, where the configuration of §5.3 goes. Stock images are smaller (up to 14,472 bytes of payload), and a full-size image is confirmed to load on an FM-1 and an SMK-37. Fail the build on any overflow. Stack sizing, text layout and private buffers may differ completely from the stock image.
 
@@ -964,7 +964,7 @@ Factory-data policy is host-owned: the FM-1 factory range is the last sector; SM
 
 ### 11.5 SD card stage 2
 
-Neither unit has a card slot. A mod puts a microSD card on the panel's SPI1, in SPI mode. On the FM-1, the m-card board (github.com/jvitkauskas/m-card) does this. The SMK-37 has no such board, and a hand-wired mod has run on an SMK-37 Pro.
+Neither unit has a card slot. A mod puts a microSD card on the panel's SPI1, in SPI mode. On the FM-1, the m-card board (github.com/tidelands/m-card) does this. The SMK-37 has no such board, and a hand-wired mod has run on an SMK-37 Pro.
 
 | Card pin | FM-1 | SMK-37 |
 |---|---|---|
@@ -1248,7 +1248,7 @@ Public notes can be wrong or describe other chips of the family; check their fac
 * kagaimiq's JieLi notes, github.com/kagaimiq/jielie: `cpu/pi32v2.md` (registers, instructions), `datafmt/bankcb.md`, `datafmt/jlfs.md`, `datafmt/sdkcfg.md`, `misc/cipher.md`, `isp/usb/usb-key.md`.
 * jl-uboot-tool, github.com/kagaimiq/jl-uboot-tool (MIT): the download-mode protocol from the PC side.
 * jl-misctools, github.com/kagaimiq/jl-misctools: firmware and key-file tools.
-* M-Flasher, github.com/jvitkauskas/m-flasher, `src/` (MIT): `formats.rs`, `jl.rs`, `boards.rs`, `sectormap.rs`, `ops.rs`, `tests.rs`, `scsi.rs`, `usb.rs`.
+* M-Flasher, github.com/tidelands/m-flasher, `src/` (MIT): `formats.rs`, `jl.rs`, `boards.rs`, `sectormap.rs`, `ops.rs`, `tests.rs`, `scsi.rs`, `usb.rs`.
 * The LZ4 block format description, github.com/lz4/lz4, `doc/lz4_Block_format.md`.
 * Felucca (FM-1 firmware: pins, panel), SLOOP and its SMK-37 port Snoop37, and genkigenki/fm1-to-smk37 (SMK-37 hardware notes): pin and panel facts.
 * JieLi's AC79 SDK (`fw-AC79_AIoT_SDK`): headers `include_lib/driver/cpu/wl82/asm/WL82.h`, `csfr.h`, `spi.h`, `p33.h`, `clock.h`; `include_lib/system/boot.h`; `include_lib/update/update.h`; `cpu/wl82/tools/isd_config_rule.c`; `cpu/wl82/sdk_ld_sfc.c`; the AC791N datasheets in its `doc/` folder. JieLi's documentation at doc.zh-jieli.com.
