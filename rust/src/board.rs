@@ -122,9 +122,10 @@ mod own {
                         self.shift(match p {
                             0 => 0xf7fe,
                             1 => 0xeffd,
-                            _ => 0xfbff,
+                            // PLAY's green light, which has a column of its own. The one in its key's is red.
+                            _ => 0xfeff,
                         });
-                        let (port, pin) = if p == 2 { (0, 10) } else { (7, 9) };
+                        let (port, pin) = if p == 2 { (0, 9) } else { (7, 9) };
                         gpio_level(port, pin, true);
                     }
                 }
