@@ -1043,15 +1043,24 @@ fn led_account(us: u32) {
     let sim = sim();
     let (w, us) = (sim.word, us as u64);
     if sim.board == 1 {
-        let (ph9, pa10) = ((ph >> 9) & 1 != 0, (pa >> 10) & 1 != 0);
+        let (ph9, pa9, pa10) = (
+            (ph >> 9) & 1 != 0,
+            (pa >> 9) & 1 != 0,
+            (pa >> 10) & 1 != 0,
+        );
         if ph9 && w & 0x0001 == 0 && w & 0x0800 == 0 {
             sim.lit_us[0] += us;
         }
         if ph9 && w & 0x0002 == 0 && w & 0x1000 == 0 {
             sim.lit_us[1] += us;
         }
-        if pa10 && w & 0x0400 == 0 {
+        // PLAY's green light
+        if pa9 && w & 0x0100 == 0 {
             sim.lit_us[2] += us;
+        }
+        // and its red one
+        if pa10 && w & 0x0400 == 0 {
+            sim.lit_us[3] += us;
         }
     } else if phy & 0x1000F == 0x1000F {
         // drive enabled
